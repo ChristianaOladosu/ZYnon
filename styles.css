@@ -1,0 +1,1908 @@
+
+/* ========================================
+   1. ROOT & GLOBAL STYLES
+======================================== */
+
+:root {
+  --bg: #1e1610;
+  --bg2: #2a1f17;
+  --ink: #f1e4cf;
+  --mut: #b7a285;
+  --line: #46352a;
+  --tile: #e6d6bc;
+  --gold: #d27b4a;
+  --coral: #f0643c;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font: 300 14px/1.65 Inter, system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 80;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   2. TYPOGRAPHY
+======================================== */
+
+.dsp,
+.wm {
+  font-family: Archivo, Inter, sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: .98;
+}
+
+.it {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.eb {
+  margin: 0 0 14px;
+  color: var(--mut);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 36ch;
+  margin: 18px 0 0;
+  color: var(--ink);
+  font: italic 400 clamp(20px, 2vw, 28px)/1.35 "Instrument Serif", serif;
+}
+
+
+/* ========================================
+   3. ANNOUNCEMENT BAR
+======================================== */
+
+.ann {
+  padding: 13px 4vw;
+  background: var(--gold);
+  color: #1e1610;
+  text-align: center;
+  font: 500 11px/1 Inter, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.ann a {
+  display: block;
+}
+
+
+/* ========================================
+   4. HEADER & NAVIGATION
+======================================== */
+
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 3vw;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font: 800 20px/1 Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: .22em;
+}
+
+.so {
+  display: block;
+  margin: 0 .26em 0 .02em;
+  overflow: visible;
+}
+
+.so g {
+  animation: bob 5s ease-in-out infinite;
+}
+
+.logo:hover .so {
+  animation: spin 1.1s cubic-bezier(.16, 1, .3, 1);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 1.9vw, 30px);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+nav a {
+  padding: 6px 0;
+  white-space: nowrap;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat;
+  transition: background-size .35s ease, color .3s;
+}
+
+nav a.on,
+nav a:hover {
+  background-size: 100% 1px;
+  color: var(--gold);
+}
+
+nav a.sale {
+  color: var(--coral);
+}
+
+.ic {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ic button {
+  position: relative;
+  display: flex;
+  padding: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform .25s, color .25s;
+}
+
+.ic button:hover {
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+#bagc {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  min-width: 16px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #1e1610;
+  text-align: center;
+  font: 500 10px/16px Inter, sans-serif;
+}
+
+#bagc.pop {
+  animation: pop .45s;
+}
+
+
+/* ========================================
+   5. MEGA MENU
+======================================== */
+
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  width: min(700px, 94vw);
+  padding: 18px 22px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  transform: translateX(-50%);
+  animation: menuc .25s ease both;
+}
+
+.mega.c3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.mega[hidden] {
+  display: none;
+}
+
+.mega .eb {
+  margin: 0 0 8px;
+}
+
+.mega a:not(.mf) {
+  display: block;
+  padding: 2px 0;
+  font-size: 13px;
+  transition: color .2s, padding .2s;
+}
+
+.mega a:not(.mf):hover {
+  padding-left: 6px;
+  color: var(--gold);
+}
+
+.mf {
+  position: relative;
+  display: block;
+  height: 118px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.mf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition: transform .8s;
+}
+
+.mf:hover img {
+  transform: scale(1.06);
+}
+
+.mf span {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  left: 10px;
+  font: 800 12px/1.1 Archivo, sans-serif;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+
+.mf small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--gold);
+  font: 500 9px Inter, sans-serif;
+  letter-spacing: .2em;
+}
+
+
+/* ========================================
+   6. HERO SECTION
+======================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: calc(100svh - 112px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #0e0905;
+}
+
+.vf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vf video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.hero.ff .vf video {
+  object-fit: contain;
+}
+
+#amb {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(36px) brightness(.62) saturate(1.1);
+  transform: scale(1.3);
+}
+
+.hero.ff #amb {
+  display: block;
+}
+
+.hc {
+  position: relative;
+  z-index: 3;
+  max-width: calc(50vw - 150px);
+  min-width: 300px;
+  padding: 0 3vw 7vh;
+  text-shadow: 0 1px 24px rgba(0, 0, 0, .6);
+}
+
+.hc h1 {
+  margin: 0;
+}
+
+.hc h1 span {
+  display: block;
+  overflow: hidden;
+  padding: .04em 0 .1em;
+  white-space: nowrap;
+  font-size: clamp(22px, 2.9vw, 50px);
+}
+
+.hc h1 .it {
+  color: var(--gold);
+  font-size: clamp(26px, 3.4vw, 58px);
+  line-height: .95;
+}
+
+.hc h1 i {
+  display: inline-block;
+  font: inherit;
+  transform: translateY(120%);
+  animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) calc(.5s + var(--k) * .04s) forwards;
+}
+
+.hc p {
+  max-width: 38ch;
+  margin: 14px 0 20px;
+  color: #f4e9d6;
+}
+
+/* Video controls */
+.vc {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vc button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(20, 16, 12, 0.4);
+  color: #fff;
+
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.vc button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #fff;
+}
+
+.vc button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+
+/* ========================================
+   7. BUTTONS
+======================================== */
+
+.bt {
+  display: inline-block;
+  margin: 0 10px 8px 0;
+  padding: 13px 26px;
+  background: none;
+  border: 1px solid currentColor;
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s, color .3s, transform .3s, border-color .3s;
+}
+
+.bt:hover {
+  transform: translateY(-2px);
+}
+
+.bt.l {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1e1610;
+}
+
+.bt.l:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.bt.k {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.bt.k:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.bt:not(.l):not(.k):hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+
+/* ========================================
+   8. GENERAL SECTIONS & HEADINGS
+======================================== */
+
+section {
+  padding: clamp(48px, 7vw, 96px) 3vw;
+}
+
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sh h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.3vw, 32px);
+}
+
+.sh a {
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: letter-spacing .3s;
+}
+
+.sh a:hover {
+  letter-spacing: .26em;
+}
+
+
+/* ========================================
+   9. PRODUCT GRID & PRODUCT CARDS
+======================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px 16px;
+  perspective: 1400px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .6s ease;
+}
+
+.card img.v {
+  object-fit: cover;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+.card i {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 8px;
+  background: var(--gold);
+  color: #1e1610;
+  font: 500 9px/1 Inter, sans-serif;
+  font-style: normal;
+  letter-spacing: .18em;
+}
+
+.card b {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.card .p {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 2px;
+}
+
+.dots u {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+}
+
+.dots small {
+  margin-left: 3px;
+  color: var(--mut);
+  font-size: 11px;
+}
+
+
+/* ========================================
+   10. HORIZONTAL PRODUCT ROW
+======================================== */
+
+.row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  perspective: 1400px;
+}
+
+.rw {
+  flex: 0 0 min(300px, 72vw);
+  overflow: hidden;
+}
+
+.rw img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 1s;
+}
+
+.rw:hover img {
+  transform: scale(1.05);
+}
+
+
+/* ========================================
+   11. FEATURE PANELS
+======================================== */
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+}
+
+.pn {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 58vh;
+  padding: clamp(24px, 4vw, 56px);
+  overflow: hidden;
+  background: #140d09;
+  color: #fff;
+}
+
+.pn img {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.pn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(20, 13, 9, .85), rgba(20, 13, 9, .05) 62%);
+}
+
+.pn div {
+  position: relative;
+  z-index: 2;
+  max-width: 38ch;
+}
+
+.pn h3 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.6vw, 38px);
+}
+
+.pn p {
+  margin: 0 0 14px;
+}
+
+.pn a {
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   12. CATEGORY GRID
+======================================== */
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cat {
+  display: block;
+}
+
+.cat div {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform 1s;
+}
+
+.cat:hover img {
+  transform: scale(1.06);
+}
+
+.cat p {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 0;
+  color: var(--gold);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .18em;
+}
+
+.cat b {
+  color: var(--ink);
+  font: 800 clamp(13px, 1.4vw, 17px)/1 Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   13. FEATURED DROP
+======================================== */
+
+.drop {
+  background: #120b07;
+}
+
+.drop .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.drop h2 {
+  margin: 0;
+  font-size: clamp(30px, 4.6vw, 72px);
+}
+
+.drop .it {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(34px, 5vw, 80px);
+  line-height: 1;
+}
+
+.drop p {
+  max-width: 40ch;
+  color: var(--mut);
+}
+
+
+/* ========================================
+   14. INFORMATION SECTION
+======================================== */
+
+.inf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  background: var(--bg2);
+}
+
+.im {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inf h2 {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 2.6vw, 38px);
+}
+
+.inf p {
+  max-width: 46ch;
+  color: var(--mut);
+}
+
+.px {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.14);
+  will-change: transform;
+}
+
+
+/* ========================================
+   15. JOURNAL GRID
+======================================== */
+
+.j3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  perspective: 1400px;
+}
+
+.j3 .im {
+  aspect-ratio: 4 / 5;
+}
+
+.j3 img {
+  transition: transform 1s;
+}
+
+.j3 a:hover img {
+  transform: scale(1.05);
+}
+
+.j3 h3 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.j3 p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+
+/* ========================================
+   16. ARTICLE LAYOUT
+======================================== */
+
+.art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: 72px;
+}
+
+.art .im {
+  aspect-ratio: 4 / 5;
+}
+
+.art:nth-child(even) .im {
+  order: 2;
+}
+
+.art h3 {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.05;
+}
+
+.art p {
+  max-width: 44ch;
+  color: var(--mut);
+}
+
+
+/* ========================================
+   17. PAGE HEADERS & FILTERS
+======================================== */
+
+.ph {
+  padding: 56px 3vw 0;
+}
+
+.ph h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 56px);
+}
+
+.ph h1 .it {
+  color: var(--gold);
+  font-size: 1.1em;
+}
+
+.ph p {
+  color: var(--mut);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 30px;
+}
+
+.chips a {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+
+.chips a:hover {
+  border-color: var(--gold);
+}
+
+.chips a.on {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1e1610;
+}
+
+
+/* ========================================
+   18. LOOKBOOK
+======================================== */
+
+.look {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  perspective: 1400px;
+}
+
+.look div {
+  overflow: hidden;
+}
+
+.look img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 1s;
+}
+
+.look img:hover {
+  transform: scale(1.05);
+}
+
+
+/* ========================================
+   19. ABOUT PAGE
+======================================== */
+
+.lead {
+  margin-top: 18px;
+}
+
+.ahero {
+  max-height: 70vh;
+  margin: 32px 3vw;
+  overflow: hidden;
+}
+
+.ahero img {
+  width: 100%;
+  height: 70vh;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.ab {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 4vw 60px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.ab p {
+  margin: 0 0 22px;
+  color: #e0d2bb;
+}
+
+.ab h3 {
+  margin: 44px 0 14px;
+  font-size: clamp(16px, 1.6vw, 20px);
+}
+
+.ab blockquote {
+  margin: 36px 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--gold);
+  color: var(--gold);
+  font: italic 400 clamp(22px, 2.4vw, 32px)/1.25 "Instrument Serif", serif;
+}
+
+.ab figure {
+  margin: 36px -8vw;
+  overflow: hidden;
+}
+
+.ab figure img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+
+/* ========================================
+   20. NEXT-PAGE NAVIGATION
+======================================== */
+
+.nx {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 36px 3vw;
+  border-top: 1px solid var(--line);
+}
+
+
+/* ========================================
+   21. FOOTER
+======================================== */
+
+footer {
+  padding: clamp(48px, 7vw, 96px) 3vw 28px;
+  background: #120b07;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.wm {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(50px, 11vw, 170px);
+  letter-spacing: .02em;
+}
+
+footer .it {
+  margin: 10px 0 40px;
+  font-size: 20px;
+  opacity: .85;
+}
+
+footer .ft {
+  margin: 0 0 40px;
+  color: var(--ink);
+  font-size: clamp(28px, 4vw, 54px);
+  opacity: 1;
+}
+
+.fc {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.fc b {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--gold);
+  font: 500 11px Inter, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.fc a,
+.fc span {
+  display: block;
+  margin: 6px 0;
+  opacity: .8;
+  transition: opacity .2s, transform .2s;
+}
+
+.fc a:hover {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.cp {
+  margin-top: 36px;
+  font-size: 12px;
+  opacity: .55;
+}
+
+
+/* ========================================
+   22. PRODUCT DIALOG
+======================================== */
+
+dialog {
+  width: min(960px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+dialog[open] {
+  animation: up .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.dl img {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+  background: var(--tile);
+  object-fit: contain;
+}
+
+.dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+}
+
+.dl h3 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.sws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sw {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.sw:hover {
+  transform: scale(1.12);
+}
+
+.sw.on {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.x {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 2;
+  background: none;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+
+/* ========================================
+   23. CART & OVERLAYS
+======================================== */
+
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, .6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s;
+}
+
+#scrim.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 100%);
+  height: 100%;
+  background: var(--bg2);
+  border-left: 1px solid var(--line);
+  transform: translateX(102%);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.cart.open {
+  transform: none;
+}
+
+.ch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ch b {
+  font: 800 15px Archivo, sans-serif;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+
+.ch button {
+  background: none;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+#ci {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px;
+}
+
+.ln {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  animation: up .4s both;
+}
+
+.ln img {
+  width: 72px;
+  height: 90px;
+  background: var(--tile);
+  object-fit: cover;
+}
+
+.ln b {
+  display: block;
+  font-weight: 400;
+}
+
+.ln small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+  color: var(--mut);
+}
+
+.ln small u {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+}
+
+.qt {
+  display: inline-flex;
+  border: 1px solid var(--line);
+}
+
+.qt button {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.qt button:hover {
+  background: var(--gold);
+  color: #1e1610;
+}
+
+.qt span {
+  width: 30px;
+  text-align: center;
+  line-height: 28px;
+}
+
+.rm {
+  margin-left: 12px;
+  background: none;
+  border: 0;
+  color: var(--mut);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rm:hover {
+  color: var(--coral);
+}
+
+.cf {
+  padding: 20px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.cf .t {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.cf .bt {
+  width: 100%;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.emp {
+  padding: 60px 0;
+  color: var(--mut);
+  text-align: center;
+}
+
+
+/* ========================================
+   24. PAGE PROGRESS & TRANSITIONS
+======================================== */
+
+#pg {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  z-index: 85;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+
+#wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--gold);
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+
+/* ========================================
+   25. REVEAL ANIMATIONS
+======================================== */
+
+.hc > * {
+  opacity: 0;
+  animation: up 1.1s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.hc > :nth-child(1) { animation-delay: .3s; }
+.hc > :nth-child(2) { animation-delay: .5s; }
+.hc > :nth-child(3) { animation-delay: .75s; }
+.hc > :nth-child(4) { animation-delay: .9s; }
+.hc > :nth-child(5) { animation-delay: 1s; }
+
+#app {
+  animation: fade .6s ease both;
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+  transition-delay: var(--d, 0s);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+.card.rv {
+  opacity: 1;
+  transform: none;
+}
+
+.sh h2.rv,
+.ph h1.rv {
+  letter-spacing: .14em;
+  filter: blur(8px);
+  transition: opacity .9s, transform 1.2s cubic-bezier(.16, 1, .3, 1),
+    letter-spacing 1.5s cubic-bezier(.16, 1, .3, 1), filter 1s;
+}
+
+.sh h2.rv.in,
+.ph h1.rv.in {
+  letter-spacing: 0;
+  filter: none;
+}
+
+.card b,
+.card .dots,
+.card .p {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s ease calc(var(--d, 0s) + .55s),
+    transform .8s cubic-bezier(.16, 1, .3, 1) calc(var(--d, 0s) + .55s);
+}
+
+.card.in b,
+.card.in .dots,
+.card.in .p {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ========================================
+   26. STACKED SECTIONS
+======================================== */
+
+.stack {
+  position: relative;
+}
+
+.sk {
+  position: sticky;
+  top: calc(84px + var(--i) * 14px);
+  display: block;
+  height: min(70vh, 600px);
+  margin-bottom: 7vh;
+}
+
+.sk-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.sk-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0d0805;
+  opacity: var(--k, 0);
+  pointer-events: none;
+}
+
+.sk:nth-child(even) .sk-i {
+  order: -1;
+}
+
+.sk-t {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: clamp(22px, 3.5vw, 56px);
+}
+
+.sk-t em {
+  color: var(--gold);
+  font: 400 13px Inter, sans-serif;
+  font-style: normal;
+  letter-spacing: .2em;
+}
+
+.sk-t b {
+  font-size: clamp(28px, 4.2vw, 64px);
+}
+
+.sk-t small {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.sk-t .bt {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.sk-i {
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.sk-i img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  will-change: transform;
+}
+
+.sk-i.pr img {
+  object-fit: contain;
+}
+
+
+/* ========================================
+   27. HORIZONTAL PINNED GALLERY
+======================================== */
+
+.hz {
+  padding: 0;
+}
+
+.pin {
+  position: sticky;
+  top: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100svh - 64px);
+  overflow: hidden;
+}
+
+.hz .trk {
+  display: flex;
+  gap: 22px;
+  padding: 0 3vw;
+  will-change: transform;
+}
+
+.tl {
+  flex: none;
+  height: min(64vh, 600px);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.tl img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ========================================
+   28. COLLAGE GRID
+======================================== */
+
+.ng {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: min(88vh, 800px);
+}
+
+.ng figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.ng img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1) var(--d, 0s),
+    transform 1.4s cubic-bezier(.16, 1, .3, 1);
+}
+
+.ng figure.in img {
+  clip-path: inset(0);
+}
+
+.ng figure:hover img {
+  transform: scale(1.06);
+}
+
+.ng figcaption {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: var(--gold);
+  font: 800 22px Archivo, sans-serif;
+  font-stretch: 125%;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .7);
+  opacity: 0;
+  transition: opacity .8s calc(var(--d, 0s) + .8s);
+}
+
+.ng figure.in figcaption {
+  opacity: 1;
+}
+
+.n0 {
+  grid-row: 1 / 3;
+}
+
+
+/* ========================================
+   29. KEYFRAME ANIMATIONS
+======================================== */
+
+@keyframes menuc {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop {
+  50% { transform: scale(1.7); }
+}
+
+@keyframes rise {
+  to { transform: none; }
+}
+
+@keyframes bob {
+  50% { transform: translateY(1.4px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ========================================
+   30. RESPONSIVE: TABLET & MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+  header {
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    padding: 12px 4vw;
+  }
+
+  .logo span {
+    font-size: 17px;
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    gap: 22px;
+    overflow-x: auto;
+  }
+
+  .mega {
+    display: none;
+  }
+
+  .hero {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+
+  .vf {
+    position: relative;
+    height: 74svh;
+    min-height: 420px;
+  }
+
+  .hc {
+    position: static;
+    max-width: none;
+    min-width: 0;
+    padding: 26px 5vw 38px;
+    background: var(--bg);
+    text-shadow: none;
+  }
+
+  .hc h1 span {
+    font-size: clamp(28px, 8vw, 44px);
+  }
+
+  .hc h1 .it {
+    font-size: clamp(32px, 9vw, 50px);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two,
+  .drop,
+  .inf,
+  .art,
+  .dl {
+    grid-template-columns: 1fr;
+  }
+
+  .cats,
+  .j3 {
+    grid-template-columns: 1fr;
+  }
+
+  .fc {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .art:nth-child(even) .im {
+    order: 0;
+  }
+
+  .ab figure {
+    margin: 36px -4vw;
+  }
+
+  .sk {
+    height: 78vh;
+  }
+
+  .sk-in {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1.1fr;
+  }
+
+  .sk:nth-child(even) .sk-i,
+  .sk-i {
+    order: -1;
+  }
+
+  .hz {
+    height: auto !important;
+  }
+
+  .pin {
+    position: static;
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .hz .trk {
+    overflow-x: auto;
+    transform: none !important;
+  }
+
+  .tl {
+    height: 62vh;
+    transform: none !important;
+  }
+
+  .ng {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+
+  .n0 {
+    grid-row: auto;
+    grid-column: 1 / 3;
+  }
+
+  .ng figure {
+    aspect-ratio: 3 / 4;
+  }
+
+  #gl {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ann {
+    padding: 11px 3vw;
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+}
+
+
+/* ========================================
+   31. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rv,
+  .hc > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .px {
+    transform: none !important;
+  }
+
+  .card figure,
+  .ng img,
+  .card b,
+  .card .dots,
+  .card .p,
+  .card img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #gl,
+  #wipe {
+    display: none;
+  }
+}
+
+/* Hero video controls */
+.vc button {
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  cursor: pointer;
+}
+
+.vc button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}

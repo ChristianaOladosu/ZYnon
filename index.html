@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>ZYNON</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Archivo:wdth,wght@125,800&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Background Effects -->
+  <div id="pg"></div>
+  <div id="gl"></div>
+  <div id="wipe"></div>
+
+  <!-- Announcement Bar -->
+  <div class="ann">
+    <a href="#shop-drop1">
+      Street culture redefined &middot;
+      <u>See Drop 01: Nocturne</u>
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header id="hd">
+
+    <!-- Logo -->
+    <a class="logo" href="#home" aria-label="ZYNON home">
+      ZYN
+
+      <svg
+        class="so"
+        viewBox="0 0 24 24"
+        width="19"
+        height="19"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id="sc">
+            <circle cx="12" cy="12" r="11" />
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#sc)">
+          <circle cx="12" cy="12" r="11" fill="#d27b4a" />
+
+          <rect
+            y="12.600"
+            width="24"
+            height="1.500"
+            style="fill:var(--bg)"
+          />
+
+          <rect
+            y="15.900"
+            width="24"
+            height="2.200"
+            style="fill:var(--bg)"
+          />
+
+          <rect
+            y="19.500"
+            width="24"
+            height="4"
+            style="fill:var(--bg)"
+          />
+        </g>
+      </svg>
+
+      N
+    </a>
+
+    <!-- Navigation -->
+    <nav id="nav"></nav>
+
+    <!-- Header Actions -->
+    <div class="ic">
+
+      <!-- Search -->
+      <button aria-label="Search">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+      </button>
+
+      <!-- Account -->
+      <button aria-label="Account">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
+        </svg>
+      </button>
+
+      <!-- Wishlist -->
+      <button aria-label="Wishlist">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z" />
+        </svg>
+      </button>
+
+      <!-- Shopping Bag -->
+      <button id="bag" aria-label="Open bag">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M5 8h14l-1 12H6L5 8z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+
+        <span id="bagc" hidden>0</span>
+      </button>
+
+    </div>
+
+    <!-- Mega Menu -->
+    <div class="mega" id="mega" hidden></div>
+
+  </header>
+
+  <!-- Main Application -->
+  <main id="app"></main>
+
+  <!-- Footer -->
+  <footer>
+
+    <p class="it ft">Street culture. Redefined.</p>
+
+    <div class="fc">
+
+      <!-- Shop Links -->
+      <div>
+        <b>Shop</b>
+        <a href="#shop-new">New Arrivals</a>
+        <a href="#shop-men">Men</a>
+        <a href="#shop-women">Women</a>
+        <a href="#shop-sale">Sale</a>
+      </div>
+
+      <!-- Category Links -->
+      <div>
+        <b>Categories</b>
+        <a href="#shop-clothing">Clothing</a>
+        <a href="#shop-footwear">Footwear</a>
+        <a href="#shop-accessories">Accessories</a>
+      </div>
+
+      <!-- Brand Links -->
+      <div>
+        <b>The House</b>
+        <a href="#journal">Journal</a>
+        <a href="#shop-drop1">Nocturne</a>
+        <a href="#shop-ivory">Ivory Hours</a>
+        <a href="#world">About</a>
+      </div>
+
+      <!-- Account Links -->
+      <div>
+        <b>Account</b>
+        <span>My account</span>
+        <span>Wishlist</span>
+        <span id="fbag" style="cursor:pointer">Shopping bag</span>
+      </div>
+
+    </div>
+
+    <p class="cp">
+      &copy; 2026. All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- Product Details Dialog -->
+  <dialog id="dlg">
+
+    <button
+      class="x"
+      aria-label="Close"
+      onclick="dlg.close()"
+    >
+      &times;
+    </button>
+
+    <div class="dl">
+
+      <!-- Product Image -->
+      <img id="dimg" alt="">
+
+      <!-- Product Information -->
+      <div>
+
+        <span class="eb" id="dcol"></span>
+
+        <h3 class="dsp" id="dname"></h3>
+
+        <span id="dprice" style="color:var(--gold)"></span>
+
+        <p
+          class="eb"
+          id="dcl"
+          style="margin:10px 0 0"
+        ></p>
+
+        <!-- Product Variants -->
+        <div class="sws" id="sws"></div>
+
+        <!-- Add to Bag -->
+        <button
+          class="bt l"
+          id="dadd"
+          style="margin-top:14px"
+        >
+          Add to bag
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- Shopping Bag Overlay -->
+  <div id="scrim"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside
+    class="cart"
+    id="cart"
+    aria-label="Shopping bag"
+  >
+
+    <div class="ch">
+      <b id="ct">Your bag</b>
+
+      <button id="cx" aria-label="Close bag">
+        &times;
+      </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="ci"></div>
+
+    <!-- Cart Footer -->
+    <div class="cf" id="cf"></div>
+
+  </aside>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+</html>
